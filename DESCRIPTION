@@ -1,0 +1,21 @@
+Package: FISSION
+Title: Simulation de Fission Nucleaire
+Version: 0.0.0.9000
+Authors@R: c(
+    person("DJIMENE", "DIVIN", email = "djimenedivin@gmail.com", role = c("aut", "cre")),
+    person("Mr.NGNEUMEU", email = "Yvanderio@hotmail.com", role = "aut")
+  )
+Description: Provides tools to calculate the energy released by mass defect and 
+    to simulate the nuclear fission chain reaction.
+License: GPL-3
+Encoding: UTF-8
+Imports:
+    ggplot2 (>= 3.4.0)
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr

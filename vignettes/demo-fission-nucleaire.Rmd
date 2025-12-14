@@ -1,0 +1,52 @@
+---
+title: "demo-fission-nucleaire"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{demo-fission-nucleaire}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(FISSION)
+```
+
+# Typical masses for the fission of Uranium-235 by a neutron:
+# Mass of reactants (U-235 + n): 236.0526 u
+# Mass of products (Fragments + 3n): 235.8657 u
+
+masse_reactifs <- 236.0526
+masse_produits <- 235.8657
+
+energie_liberee <- calculer_energie_MeV(masse_reactifs, masse_produits)
+
+cat(sprintf("Mass Defect: %.4f u\n", masse_reactifs - masse_produits))
+cat(sprintf("Energy Released: %.2f MeV\n", energie_liberee))
+
+# Expected Output:
+# Mass Defect: 0.1869 u
+# Energy Released: 174.19 MeV 
+# (Note: This is consistent with the standard ~173 MeV recoverable energy.)
+
+# --- Simulation Examples ---
+
+# 5 generations with k=1 (stable: typical case for nuclear power plants)
+resultat_stable <- simuler_chaine_optim(generations = 5, k = 1.0)
+print(resultat_stable) 
+# 
+
+# 30 generations with k=2.5 (super-critical: typical case for bombs)
+resultat_exponentiel <- simuler_chaine_optim(generations = 30, k = 2.5)
+
+# Displays the concise table (head and tail, as 30 > 20)
+print(resultat_exponentiel) 
+
+# Visualization of the growth over 30 generations using Log scale
+simuler_chaine_optim(generations = 30, k = 2.5, log_scale = TRUE) 
