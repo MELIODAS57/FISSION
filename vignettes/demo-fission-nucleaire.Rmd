@@ -48,5 +48,6 @@ resultat_exponentiel <- simuler_chaine_optim(generations = 30, k = 2.5)
 # Displays the concise table (head and tail, as 30 > 20)
 print(resultat_exponentiel) 
 
+
 # Visualization of the growth over 30 generations using Log scale
 simuler_chaine_optim(generations = 30, k = 2.5, log_scale = TRUE) 
